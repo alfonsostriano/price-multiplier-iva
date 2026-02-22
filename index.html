@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Calcolo prezzo × moltiplicatore + IVA 22 %</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 1rem;
+    line-height: 1.5;
+    background: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+  }
+  label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: bold;
+  }
+  input[type="number"] {
+    width: 100%;
+    padding: .5rem;
+    font-size: 1rem;
+    margin-top: .3rem;
+    box-sizing: border-box;
+  }
+  button {
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: .8rem;
+    font-size: 1rem;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button:hover { background:#2980b9; }
+  .result {
+    margin-top: 1.5rem;
+    padding: .8rem;
+    background: #ecf0f1;
+    border-radius: 4px;
+    font-family: monospace;
+  }
+  .result p { margin: .3rem 0; }
+</style>
+</head>
+<body>
+<h1>Calcolo € × moltiplicatore + IVA 22 %</h1>
+
+<label for="price">Prezzo di partenza (€)</label>
+<input id="price" type="number" step="any" placeholder="es. 10, 20.7" />
+
+<label for="multiplier">Moltiplicatore (es. 3)</label>
+<input id="multiplier" type="number" step="any" placeholder="es. 3 (default)" value="3"/>
+
+<button id="calcBtn">Calcola</button>
+
+<div class="result" id="resultBox" style="display:none;">
+  <p><strong>Subtotale (prezzo × moltiplicatore)</strong>: <span id="subtotale"></span> €</p>
+  <p><strong>IVA 22 % sul prezzo originale</strong>: <span id="iva"></span> €</p>
+  <p><strong>Totale (subtotale + IVA)</strong>: <span id="totale"></span> €</p>
+  <p><strong>Totale arrotondato</strong>: <span id="totaleArrotondato"></span> €</p>
+</div>
+
+<script>
+  // Funzione di formattazione numeri (2 decimali) con separatore decimale “,” tipico italiano
+  const fmt = (num) => Number(num).toLocaleString('it-IT', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+  document.getElementById('calcBtn').addEventListener('click', () => {
+    const priceRaw = document.getElementById('price').value.trim();
+    const multRaw  = document.getElementById('multiplier').value.trim();
+
+    // Convalidiamo gli input
+    if (priceRaw === '' || isNaN(priceRaw)) {
+      alert('Inserisci un prezzo valido.');
+      return;
+    }
+    const price = parseFloat(priceRaw);
+    const multiplier = multRaw === '' ? 1 : parseFloat(multRaw);
+
+    // Calcoli
+    const subtotale = price * multiplier;          // prezzo × moltiplicatore
+    const iva = price * 0.22;                      // 22 % sul prezzo originale
+    const totale = subtotale + iva;                // somma
+    const totaleArrotondato = Math.round(totale); // arrotondato all’intero più vicino
+
+    // Aggiorna la UI
+    document.getElementById('subtotale').textContent = fmt(subtotale);
+    document.getElementById('iva').textContent       = fmt(iva);
+    document.getElementById('totale').textContent    = fmt(totale);
+    document.getElementById('totaleArrotondato').textContent = fmt(totaleArrotondato);
+    document.getElementById('resultBox').style.display = 'block';
+  });
+</script>
+</body>
+</html>
